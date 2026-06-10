@@ -25,7 +25,7 @@ class UrlConstants {
       'https://play.google.com/store/apps/details?id=com.stardust.framex';
 
   static const String framexGitHub =
-      'https://github.com/srinivasan0000/framex';
+      'https://github.com/srinivasan0000/framex_flutter_opensource_project';
 
   static const String instaSkyPlayStore =
       'https://play.google.com/store/apps/details?id=com.stardust.InstaSky';
@@ -34,5 +34,5 @@ class UrlConstants {
       'https://play.google.com/store/apps/details?id=com.stardust.stellaris';
 
   static const String periodicTablePlayStore =
-      'https://play.google.com/store/apps/details?id=com.stardust.periodictable';
+      'https://play.google.com/store/apps/details?id=com.stardust.periodicTablePro';
 }
