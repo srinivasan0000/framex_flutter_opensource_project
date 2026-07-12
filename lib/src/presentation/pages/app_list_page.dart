@@ -69,7 +69,7 @@ class _AppListPageState extends ConsumerState<AppListPage> with WidgetsBindingOb
             children: [
               Icon(Icons.security, color: context.colors.primary),
               const SizedBox(width: 8),
-              const Text('Usage Access Required'),
+              const Expanded(child: Text('Usage Access Required')),
             ],
           ),
         content: const Text(

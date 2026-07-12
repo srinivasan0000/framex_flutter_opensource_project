@@ -36,7 +36,9 @@ class _PubPackagesPageState extends ConsumerState<PubPackagesPage> {
   Widget build(BuildContext context) {
     final resultAsync = ref.watch(pubPackagesProvider(widget.packageName));
     final state = ref.watch(pubPackagesViewModelProvider(widget.packageName));
-    final vm = ref.read(pubPackagesViewModelProvider(widget.packageName).notifier);
+    final vm = ref.read(
+      pubPackagesViewModelProvider(widget.packageName).notifier,
+    );
 
     int totalCount = 0;
     int filteredCount = 0;
@@ -46,8 +48,12 @@ class _PubPackagesPageState extends ConsumerState<PubPackagesPage> {
         final filtered = state.searchQuery.isEmpty
             ? result.packages
             : result.packages
-                .where((p) => p.toLowerCase().contains(state.searchQuery.toLowerCase()))
-                .toList();
+                  .where(
+                    (p) => p.toLowerCase().contains(
+                      state.searchQuery.toLowerCase(),
+                    ),
+                  )
+                  .toList();
         filteredCount = filtered.length;
       }
     });
@@ -80,7 +86,10 @@ class _PubPackagesPageState extends ConsumerState<PubPackagesPage> {
                       children: [
                         Text(
                           widget.appName,
-                          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                          style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                          ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
@@ -88,7 +97,10 @@ class _PubPackagesPageState extends ConsumerState<PubPackagesPage> {
                           state.searchQuery.isNotEmpty
                               ? '$filteredCount of $totalCount packages'
                               : '$totalCount packages detected',
-                          style: const TextStyle(fontSize: 11, color: Colors.grey),
+                          style: const TextStyle(
+                            fontSize: 11,
+                            color: Colors.grey,
+                          ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
@@ -154,7 +166,11 @@ class _PubPackagesPageState extends ConsumerState<PubPackagesPage> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.error_outline, size: 48, color: Colors.red.shade300),
+                  Icon(
+                    Icons.error_outline,
+                    size: 48,
+                    color: Colors.red.shade300,
+                  ),
                   const SizedBox(height: 12),
                   Text(
                     'Failed to extract packages',
@@ -195,8 +211,8 @@ class _PubPackagesPageState extends ConsumerState<PubPackagesPage> {
             Text(
               'No packages found',
               style: context.theme.textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
+                fontWeight: FontWeight.bold,
+              ),
             ),
             const SizedBox(height: 8),
             Text(
@@ -225,7 +241,10 @@ class _PubPackagesPageState extends ConsumerState<PubPackagesPage> {
     final filtered = state.searchQuery.isEmpty
         ? result.packages
         : result.packages
-              .where((p) => p.toLowerCase().contains(state.searchQuery.toLowerCase()))
+              .where(
+                (p) =>
+                    p.toLowerCase().contains(state.searchQuery.toLowerCase()),
+              )
               .toList();
 
     final importsMap = <String, List<String>>{};
@@ -325,27 +344,23 @@ class _PackageCard extends StatelessWidget {
             'assets/logos/dart.png',
             width: 36,
             height: 36,
-            errorBuilder: (context, error, stackTrace) => const Icon(
-              Icons.code,
-              color: Color(0xFF00B4AB),
-              size: 36,
-            ),
+            errorBuilder: (context, error, stackTrace) =>
+                const Icon(Icons.code, color: Color(0xFF00B4AB), size: 36),
           ),
           title: Text(
             packageName,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
-              fontWeight: FontWeight.w600,
-              fontSize: 16,
-            ),
+            style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 16),
           ),
           subtitle: imports.isNotEmpty
               ? Text(
                   '${imports.length} import${imports.length == 1 ? '' : 's'}',
                   style: TextStyle(
                     fontSize: 12,
-                    color: context.isDarkMode ? const Color(0xFF94A3B8) : const Color(0xFF475569),
+                    color: context.isDarkMode
+                        ? const Color(0xFF94A3B8)
+                        : const Color(0xFF475569),
                   ),
                 )
               : null,
@@ -388,9 +403,7 @@ class _PackageCard extends StatelessWidget {
                 ),
               if (imports.isNotEmpty)
                 Icon(
-                  isExpanded
-                      ? Icons.expand_less
-                      : Icons.expand_more,
+                  isExpanded ? Icons.expand_less : Icons.expand_more,
                   size: 20,
                   color: context.isDarkMode
                       ? const Color(0xFF52525B)
@@ -462,9 +475,10 @@ class _DartLogoAnimationState extends State<DartLogoAnimation>
       duration: const Duration(seconds: 2),
       vsync: this,
     )..repeat(reverse: true);
-    _animation = Tween<double>(begin: 0.9, end: 1.1).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
-    );
+    _animation = Tween<double>(
+      begin: 0.9,
+      end: 1.1,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
   }
 
   @override
@@ -481,11 +495,8 @@ class _DartLogoAnimationState extends State<DartLogoAnimation>
         'assets/logos/dart.png',
         width: 24,
         height: 24,
-        errorBuilder: (context, error, stackTrace) => const Icon(
-          Icons.code,
-          color: Color(0xFF00B4AB),
-          size: 24,
-        ),
+        errorBuilder: (context, error, stackTrace) =>
+            const Icon(Icons.code, color: Color(0xFF00B4AB), size: 24),
       ),
     );
   }

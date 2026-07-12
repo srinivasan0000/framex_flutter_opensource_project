@@ -35,7 +35,7 @@ class AppRepository {
     final raw = await _channel.invokeMethod<List<dynamic>>('getInstalledApps', {
       'includeSystem': includeSystem,
     });
-    if (raw == null) return const [];
+    if (raw == null) return <InstalledApp>[];
     return raw
         .whereType<Map<dynamic, dynamic>>()
         .map((m) => InstalledApp.fromMap(m))
@@ -63,6 +63,18 @@ class AppRepository {
       },
     );
 
+    // iOS: framework detection via bundle inspection returns a hint.
+    final frameworkHint = raw?['frameworkHint'] as String?;
+    if (frameworkHint != null && frameworkHint.isNotEmpty) {
+      final type = _frameworkTypeFromHint(frameworkHint);
+      final report = DetectionReport(
+        primary: FrameworkResult(type: type, confidence: 0.80),
+        all: [FrameworkResult(type: type, confidence: 0.80)],
+      );
+      _detectionCache[key] = report;
+      return report;
+    }
+
     if (raw == null || raw['error'] != null) {
       return DetectionReport.unknown;
     }
@@ -71,6 +83,20 @@ class AppRepository {
     final result = _classifier.classify(evidence);
     _detectionCache[key] = result;
     return result;
+  }
+
+  /// Maps iOS bundle-inspection framework hints to [FrameworkType].
+  FrameworkType _frameworkTypeFromHint(String hint) {
+    switch (hint.toLowerCase()) {
+      case 'flutter':
+        return FrameworkType.flutter;
+      case 'react native':
+        return FrameworkType.reactNative;
+      case 'unity':
+        return FrameworkType.unity;
+      default:
+        return FrameworkType.unknown;
+    }
   }
 
   Future<Uint8List?> getAppIcon(String packageName) async {
