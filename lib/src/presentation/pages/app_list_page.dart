@@ -69,7 +69,9 @@ class _AppListPageState extends ConsumerState<AppListPage> with WidgetsBindingOb
             children: [
               Icon(Icons.security, color: context.colors.primary),
               const SizedBox(width: 8),
-              const Text('Usage Access Required'),
+              const Expanded(
+                child: Text('Usage Access Required'),
+              ),
             ],
           ),
         content: const Text(
@@ -139,9 +141,11 @@ class _AppListPageState extends ConsumerState<AppListPage> with WidgetsBindingOb
                     ),
                   ),
                   const SizedBox(width: 12),
-                  const Text(
-                    'Exit FrameX?',
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  const Expanded(
+                    child: Text(
+                      'Exit FrameX?',
+                      style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                    ),
                   ),
                 ],
               ),
@@ -948,7 +952,9 @@ class _NavigationDrawer extends ConsumerWidget {
               children: [
                 FrameXLogo(size: 24, isDark: context.isDarkMode),
                 const SizedBox(width: 8),
-                const Text('Contributors'),
+                const Expanded(
+                  child: Text('Contributors'),
+                ),
               ],
             ),
             content: SizedBox(

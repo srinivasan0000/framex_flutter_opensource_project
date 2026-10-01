@@ -564,7 +564,9 @@ class AppDetailPage extends ConsumerWidget {
             children: [
               Icon(Icons.check_circle_outline, color: Colors.green),
               SizedBox(width: 8),
-              Text('Extraction Successful'),
+              Expanded(
+                child: Text('Extraction Successful'),
+              ),
             ],
           ),
           content: Column(
@@ -757,7 +759,9 @@ class _FrameworkCard extends StatelessWidget {
             children: [
               Icon(Icons.analytics_outlined, color: result.type.color, size: 22),
               const SizedBox(width: 10),
-              const Text('Detection Confidence', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+              const Expanded(
+                child: Text('Detection Confidence', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+              ),
             ],
           ),
         content: Column(
